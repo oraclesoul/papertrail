@@ -2,6 +2,8 @@
 
 A private document-chat workspace that runs entirely in the browser. React, TypeScript, Vite, IndexedDB, BM25 retrieval, Transformers.js (CPU), and WebLLM (GPU). No API key, account, document-upload endpoint, or application backend.
 
+**Live app:** [papertrail-oraclesoul.pages.dev](https://papertrail-oraclesoul.pages.dev)
+
 ## Run locally
 
 Requires Node.js 22.12+ (or a recent supported Node version) and npm.
@@ -19,6 +21,19 @@ npm run preview
 ```
 
 Use the same browser profile, hostname, and port to access your existing data. Development and preview URLs have separate storage.
+
+## Deploy to Cloudflare Pages
+
+This is a static site: Cloudflare serves the app assets, but documents and AI inference remain in the visitor's browser. A hosted URL has separate browser storage from localhost.
+
+```powershell
+npx wrangler login
+npx wrangler pages project create papertrail-oraclesoul --production-branch main
+npm run deploy
+```
+
+Create the Pages project once per Cloudflare account. Deployment builds the production app and uploads only the contents of `dist`. Cloudflare credentials and local Wrangler state are excluded from Git.
+This project uses direct uploads; GitHub pushes do not automatically deploy. Run `npm run deploy` to publish updates.
 
 ## Use
 
